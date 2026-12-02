@@ -1,10 +1,13 @@
 const Sequelize = require('sequelize')
-const { DATABASE_URL } = require('./config')
+const { DATABASE_URL, TEST_DATABASE_URL } = require('./config')
+
+const dbUrl =
+  process.env.TESTING === 'true' ? TEST_DATABASE_URL : DATABASE_URL
 
 const isLocalDb =
-  !DATABASE_URL || /localhost|127\.0\.0\.1|sslmode=disable/.test(DATABASE_URL)
+  !dbUrl || /localhost|127\.0\.0\.1|sslmode=disable/.test(dbUrl)
 
-const sequelize = new Sequelize(DATABASE_URL, {
+const sequelize = new Sequelize(dbUrl, {
   dialectOptions: isLocalDb
     ? {}
     : {
