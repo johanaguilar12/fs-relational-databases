@@ -11,7 +11,13 @@ const blogFinder = async (req, res, next) => {
 }
 
 router.get('/', async (_req, res) => {
-  const blogs = await Blog.findAll()
+  const blogs = await Blog.findAll({
+    attributes: { exclude: ['userId'] },
+    include: {
+      model: User,
+      attributes: ['id', 'name', 'username']
+    }
+  })
   res.json(blogs)
 })
 
