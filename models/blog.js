@@ -28,6 +28,22 @@ Blog.init(
       validate: {
         isInt: true
       }
+    },
+    year: {
+      type: DataTypes.INTEGER,
+      validate: {
+        isInt: {
+          msg: 'year must be an integer'
+        },
+        min: {
+          args: [1991],
+          msg: 'year must be at least 1991'
+        },
+        max: {
+          args: [new Date().getFullYear()],
+          msg: `year cannot be greater than ${new Date().getFullYear()}`
+        }
+      }
     }
   },
   {
