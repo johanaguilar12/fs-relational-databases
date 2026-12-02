@@ -1,5 +1,6 @@
 const router = require('express').Router()
 const { Blog, User, ReadingList } = require('../models')
+const { tokenExtractor } = require('../util/middleware')
 
 router.post('/', async (req, res) => {
   const { blogId, userId } = req.body
@@ -19,6 +20,21 @@ router.post('/', async (req, res) => {
   }
 
   const entry = await ReadingList.create({ blogId, userId })
+  res.json(entry)
+})
+
+router.put('/:id', tokenExtractor, async (req, res) => {
+  const entry = await ReadingList.findByPk(req.params.id)
+  if (!entry) {
+    return res.status(404).end()
+  }
+
+  if (entry.userId !== req.decodedToken.id) {
+    return res.status(401).json({ error: 'operation not allowed' })
+  }
+
+  entry.read = req.body.read
+  await entry.save()
   res.json(entry)
 })
 
